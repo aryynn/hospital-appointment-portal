@@ -1,0 +1,15 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!mvn/wrapper/maven-wrapper.jar
+.gradle/
+build/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Local overrides / secrets
+application-local.properties
+.env
