@@ -1,6 +1,7 @@
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
+<<<<<<< HEAD
 !**/src/main/**/target/
 !**/src/test/**/target/
 
@@ -35,3 +36,17 @@ build/
 .env
 .env.*
 !.env.example
+=======
+!mvn/wrapper/maven-wrapper.jar
+.gradle/
+build/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Local overrides / secrets
+application-local.properties
+.env
+>>>>>>> b5192462c73eca7e3f6aeb34a0ff293e7f18e753
