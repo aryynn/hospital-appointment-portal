@@ -200,16 +200,28 @@ public class PortalWebController {
         return "appointments";
     }
 
-    @PostMapping("/appointments/book")
-    public String bookAppointment(
-            @RequestParam Long doctorId,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate appointmentDate,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.TIME) LocalTime appointmentTime,
-            @RequestParam(required = false) String reason,
-            HttpSession session,
-            Model model) {
-        User user = (User) session.getAttribute("loggedInUser");
-        if (user == null) return "redirect:/login";
+  @PostMapping("/appointments/book")
+public String bookAppointment(
+        @RequestParam Long doctorId,
+        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate appointmentDate,
+        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.TIME) LocalTime appointmentTime,
+        @RequestParam(required = false) String reason,
+        HttpSession session,
+        Model model) {
+    User user = (User) session.getAttribute("loggedInUser");
+    if (user == null) return "redirect:/login";
+
+    LocalDate today = LocalDate.now();
+    if (appointmentDate.isBefore(today)) {
+        model.addAttribute("error", "Appointment date cannot be in the past.");
+        // Repopulate any model attributes needed by appointments.jsp (e.g. doctors / appointments list)
+        return "appointments";
+    }
+
+    if (appointmentDate.isEqual(today) && appointmentTime.isBefore(LocalTime.now())) {
+        model.addAttribute("error", "Appointment time cannot be in the past for today.");
+        return "appointments";
+    }
 
         if (isDoctor(user)) {
             model.addAttribute("error", "Doctors manage appointments rather than booking them as patients.");
