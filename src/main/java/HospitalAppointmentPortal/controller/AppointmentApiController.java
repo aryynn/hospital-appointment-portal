@@ -34,11 +34,25 @@ public class AppointmentApiController {
     @PostMapping("/appointments")
     public ResponseEntity<?> createAppointment(@RequestBody Map<String, String> payload) {
         try {
+            LocalDate appointmentDate = LocalDate.parse(payload.get("appointmentDate"));
+            LocalTime appointmentTime = LocalTime.parse(payload.get("appointmentTime"));
+            LocalDate today = LocalDate.now();
+
+            if (appointmentDate.isBefore(today)) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error", "Appointment date cannot be in the past."));
+            }
+
+            if (appointmentDate.isEqual(today) && appointmentTime.isBefore(LocalTime.now())) {
+                return ResponseEntity.badRequest()
+                        .body(Map.of("error", "Appointment time cannot be in the past for today."));
+            }
+
             Appointment created = hospitalService.bookAppointment(
                     Long.valueOf(payload.get("patientId")),
                     Long.valueOf(payload.get("doctorId")),
-                    LocalDate.parse(payload.get("appointmentDate")),
-                    LocalTime.parse(payload.get("appointmentTime")),
+                    appointmentDate,
+                    appointmentTime,
                     payload.getOrDefault("reason", "")
             );
             return ResponseEntity.ok(created);
