@@ -163,11 +163,12 @@
                                 Appointment Date
                             </label>
 
-                            <input type="date"
-                                   class="form-control"
-                                   id="appointmentDate"
-                                   name="appointmentDate"
-                                   required>
+                       <input type="date"
+       class="form-control"
+       id="appointmentDate"
+       name="appointmentDate"
+       min="<%= java.time.LocalDate.now() %>"
+       required>
                         </div>
 
                         <div class="mb-3">
